@@ -152,3 +152,39 @@ Seats: ${car.seats}`
             <option value="5">Up to ₹5 Cr</option>
             <option value="10">Up to ₹10 Cr</option>
           </select>
+
+
+        
+          <select
+            value={sortBy}
+            onChange={(event) => setSortBy(event.target.value)}
+            className="filter-select"
+          >
+            <option value="default">Sort by: Featured</option>
+            <option value="low-to-high">Price: Low to High</option>
+            <option value="high-to-low">Price: High to Low</option>
+          </select>
+
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={resetFilters}
+          >
+            Reset Filters
+          </button>
+        </div>
+
+        {!loading && !serverError && (
+          <p className="result-count">
+            Showing {filteredCars.length} of {cars.length} cars
+          </p>
+        )}
+      </div>
+
+      {loading && (
+        <div className="empty-state">
+          <h3>Loading cars...</h3>
+          <p>DriveGenie is getting the latest cars from the database.</p>
+        </div>
+      )}
+
