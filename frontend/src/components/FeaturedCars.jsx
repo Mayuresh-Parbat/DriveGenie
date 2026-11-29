@@ -187,4 +187,34 @@ Seats: ${car.seats}`
           <p>DriveGenie is getting the latest cars from the database.</p>
         </div>
       )}
+      
+      {!loading && serverError && (
+        <div className="empty-state">
+          <h3>Car database unavailable</h3>
+          <p>{serverError}</p>
+
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={loadCars}
+          >
+            Try Again
+          </button>
+        </div>
+      )}
+
+      {!loading && !serverError && filteredCars.length === 0 && (
+        <div className="empty-state">
+          <h3>No matching cars found</h3>
+          <p>Try changing your search or resetting the filters.</p>
+
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={resetFilters}
+          >
+            Reset Filters
+          </button>
+        </div>
+      )}
 
