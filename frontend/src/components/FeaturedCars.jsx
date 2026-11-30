@@ -218,3 +218,15 @@ Seats: ${car.seats}`
         </div>
       )}
 
+
+      {!loading && !serverError && filteredCars.length > 0 && (
+        <div className="car-grid">
+          {filteredCars.map((car) => {
+            const isFavorite = favorites.some(
+              (item) => item.id === car.id
+            );
+
+            const isCompared = compareCars.some(
+              (item) => item.id === car.id
+            );
+
