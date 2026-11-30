@@ -264,4 +264,19 @@ Seats: ${car.seats}`
                       {car.seats}
                     </span>
                   </div>
+                  
+                  <button
+                    className="view-btn"
+                    onClick={() => onViewDetails(car)}
+                  >
+                    View Details
+                  </button>
 
+                  <button
+                    className="share-btn"
+                    onClick={() => copyDetails(car)}
+                  >
+                    📋 Copy Details
+                  </button>
+
+                 
