@@ -278,5 +278,24 @@ Seats: ${car.seats}`
                   >
                     📋 Copy Details
                   </button>
+                   <button
+                    className="compare-btn"
+                    onClick={() => onCompare(car)}
+                  >
+                    {isCompared ? "✓ Selected" : "⚖ Compare"}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default FeaturedCars;
+
+
 
                  
