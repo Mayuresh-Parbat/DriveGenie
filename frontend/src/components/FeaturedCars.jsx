@@ -230,3 +230,18 @@ Seats: ${car.seats}`
               (item) => item.id === car.id
             );
 
+            return (
+              <div className="car-card" key={car.id}>
+                <div className="car-image-wrapper">
+                  <div className="new-badge">NEW</div>
+
+                  <img src={car.image} alt={car.name} />
+
+                  <button
+                    className="wishlist-btn"
+                    onClick={() => onToggleFavorite(car)}
+                    aria-label={`Add ${car.name} to wishlist`}
+                  >
+                    {isFavorite ? "❤️" : "🤍"}
+                  </button>
+                </div>
