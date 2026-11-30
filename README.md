@@ -142,3 +142,26 @@ drivegenie/
 │           └── carRoutes.js
 │
 └── README.md
+
+## 🚀 Run Locally
+
+Open the local URL shown in the terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+## 🔮 Future Improvements
+
+- Backend API using Node.js and Express
+- MongoDB database for car listings and user data
+- User login and personal profiles
+- Persistent cloud-based wishlist
+- Advanced filters for brand, budget, fuel type, and seating capacity
+- Real AI recommendation engine
+- Dealer dashboard for adding and managing listings
+- Deployment with a live production URL
+
+## 👤 Author
+
+**Mayuresh Parbat**
