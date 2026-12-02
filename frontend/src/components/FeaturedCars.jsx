@@ -138,3 +138,47 @@ Seats: ${car.seats}`
             <option value="low-to-high">Price: Low to High</option>
             <option value="high-to-low">Price: High to Low</option>
           </select>
+          
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={resetFilters}
+          >
+            Reset Filters
+          </button>
+        </div>
+
+        {!loadingCars && !carsError && (
+          <p className="result-count">
+            Showing {filteredCars.length} of {cars.length} cars
+          </p>
+        )}
+      </div>
+
+      {loadingCars && (
+        <div className="empty-state">
+          <h3>Loading cars...</h3>
+          <p>DriveGenie is retrieving cars from the database.</p>
+        </div>
+      )}
+
+      {!loadingCars && carsError && (
+        <div className="empty-state">
+          <h3>Car database unavailable</h3>
+          <p>{carsError}</p>
+
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={refreshCars}
+          >
+            Try Again
+          </button>
+        </div>
+      )}
+
+      {!loadingCars && !carsError && filteredCars.length === 0 && (
+        <div className="empty-state">
+          <h3>No matching cars found</h3>
+          <p>Try changing your search or resetting the filters.</p>
+
