@@ -181,4 +181,41 @@ Seats: ${car.seats}`
         <div className="empty-state">
           <h3>No matching cars found</h3>
           <p>Try changing your search or resetting the filters.</p>
+          
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={resetFilters}
+          >
+            Reset Filters
+          </button>
+        </div>
+      )}
+
+      {!loadingCars && !carsError && filteredCars.length > 0 && (
+        <div className="car-grid">
+          {filteredCars.map((car) => {
+            const isFavorite = favorites.some(
+              (item) => item.id === car.id
+            );
+
+            const isCompared = compareCars.some(
+              (item) => item.id === car.id
+            );
+
+            return (
+              <div className="car-card" key={car.id}>
+                <div className="car-image-wrapper">
+                  <div className="new-badge">NEW</div>
+
+                  <img src={car.image} alt={car.name} />
+
+                  <button
+                    className="wishlist-btn"
+                    onClick={() => onToggleFavorite(car)}
+                    aria-label={`Toggle ${car.name} wishlist`}
+                  >
+                    {isFavorite ? "❤️" : "🤍"}
+                  </button>
+                </div>
 
