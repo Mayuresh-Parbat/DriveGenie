@@ -74,3 +74,67 @@ Seats: ${car.seats}`
 
     alert("Car details copied!");
   };
+
+  return (
+    <section className="featured">
+      <div className="section-header">
+        <h2>🔥 Featured Cars</h2>
+        <p>Explore premium luxury and sports cars</p>
+      </div>
+
+      <div className="filter-panel">
+        <input
+          type="text"
+          placeholder="🔍 Search cars..."
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          className="search-bar"
+        />
+
+        <div className="category-buttons">
+          {categories.map((item) => (
+            <button
+              type="button"
+              key={item}
+              className={`category-btn ${
+                category === item ? "active-category" : ""
+              }`}
+              onClick={() => setCategory(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <div className="filter-controls">
+          <select
+            value={fuelType}
+            onChange={(event) => setFuelType(event.target.value)}
+            className="filter-select"
+          >
+            <option value="All">All Fuel Types</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Electric">Electric</option>
+            <option value="Luxury">Luxury</option>
+          </select>
+
+          <select
+            value={budget}
+            onChange={(event) => setBudget(event.target.value)}
+            className="filter-select"
+          >
+            <option value="All">Any Budget</option>
+            <option value="2">Up to ₹2 Cr</option>
+            <option value="5">Up to ₹5 Cr</option>
+            <option value="10">Up to ₹10 Cr</option>
+          </select>
+
+          <select
+            value={sortBy}
+            onChange={(event) => setSortBy(event.target.value)}
+            className="filter-select"
+          >
+            <option value="default">Sort by: Featured</option>
+            <option value="low-to-high">Price: Low to High</option>
+            <option value="high-to-low">Price: High to Low</option>
+          </select>
