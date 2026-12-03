@@ -19,3 +19,15 @@ function CarsProvider({ children }) {
       setCarsError("");
 
       const databaseCars = await getCars();
+      
+      setCars(databaseCars);
+    } catch (error) {
+      setCars([]);
+      setCarsError(
+        "DriveGenie could not connect to the car database. Please make sure the backend server is running."
+      );
+    } finally {
+      setLoadingCars(false);
+    }
+  }, []);
+
