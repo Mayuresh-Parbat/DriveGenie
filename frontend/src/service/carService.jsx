@@ -10,3 +10,12 @@ async function request(endpoint) {
 
   return response.json();
 }
+export async function getCars() {
+  const data = await request("/cars");
+  return data.cars;
+}
+
+export async function getCarById(carId) {
+  const data = await request(`/cars/${carId}`);
+  return data.car;
+}
