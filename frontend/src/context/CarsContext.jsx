@@ -58,4 +58,11 @@ function CarsProvider({ children }) {
         refreshCars,
       }}
     >
+           {children}
+    </CarsContext.Provider>
+  );
+}
+
+function useCars() {
+  const context = useContext(CarsContext);
 
