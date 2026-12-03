@@ -65,4 +65,13 @@ function CarsProvider({ children }) {
 
 function useCars() {
   const context = useContext(CarsContext);
+      
+  if (!context) {
+    throw new Error("useCars must be used inside CarsProvider.");
+  }
+
+  return context;
+}
+
+export { CarsProvider, useCars };
 
