@@ -44,4 +44,18 @@ function CarsProvider({ children }) {
         refreshCars,
       }}
     >
+      
+  useEffect(() => {
+    refreshCars();
+  }, [refreshCars]);
+
+  return (
+    <CarsContext.Provider
+      value={{
+        cars,
+        loadingCars,
+        carsError,
+        refreshCars,
+      }}
+    >
 
