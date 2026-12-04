@@ -28,3 +28,39 @@ function CategoryExplorer() {
     const carsInCategory = cars.filter(
       (car) => car.category === category.title
     );
+    
+    return {
+      ...category,
+      count: carsInCategory.length,
+      image: carsInCategory[0]?.image,
+    };
+  });
+
+  return (
+    <section className="category-explorer">
+      <div className="section-header">
+        <h2>Browse by Body Type</h2>
+        <p>Start with the car style that matches your lifestyle.</p>
+      </div>
+
+      {loadingCars && (
+        <div className="empty-state">
+          <h3>Loading categories...</h3>
+          <p>DriveGenie is retrieving available cars from the database.</p>
+        </div>
+      )}
+
+      {!loadingCars && carsError && (
+        <div className="empty-state">
+          <h3>Categories unavailable</h3>
+          <p>{carsError}</p>
+
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={refreshCars}
+          >
+            Try Again
+          </button>
+        </div>
+      )}
