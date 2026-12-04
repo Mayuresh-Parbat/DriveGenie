@@ -85,3 +85,21 @@ function CategoryExplorer() {
                   No cars available
                 </div>
               )}
+              
+              <div className="category-explorer-overlay">
+                <p>{category.count} cars available</p>
+                <h3>{category.title}</h3>
+                <span>{category.description}</span>
+                <strong>
+                  Explore {category.title} <span>→</span>
+                </strong>
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default CategoryExplorer;
