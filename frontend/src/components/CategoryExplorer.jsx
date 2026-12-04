@@ -64,3 +64,24 @@ function CategoryExplorer() {
           </button>
         </div>
       )}
+      
+      {!loadingCars && !carsError && (
+        <div className="category-explorer-grid">
+          {categories.map((category) => (
+            <button
+              type="button"
+              key={category.title}
+              className="category-explorer-card"
+              onClick={() =>
+                navigate(
+                  `/cars/category/${encodeURIComponent(category.title)}`
+                )
+              }
+            >
+              {category.image ? (
+                <img src={category.image} alt={category.title} />
+              ) : (
+                <div className="category-image-placeholder">
+                  No cars available
+                </div>
+              )}
