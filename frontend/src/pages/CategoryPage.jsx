@@ -50,3 +50,29 @@ function CategoryPage({
       (firstCar, secondCar) => secondCar.rating - firstCar.rating
     );
   }, [categoryCars, sortBy]);
+  
+  const copyDetails = (car) => {
+    navigator.clipboard.writeText(
+      `Car: ${car.name}
+Category: ${car.category}
+Price: ${car.price}
+Fuel: ${car.fuel}
+Seats: ${car.seats}`
+    );
+
+    alert("Car details copied!");
+  };
+
+  return (
+    <main className="featured">
+      <button className="back-btn" onClick={() => navigate("/")}>
+        ← Back to Home
+      </button>
+
+      <div className="section-header">
+        <h2>{category} Cars</h2>
+        <p>
+          Explore premium {category.toLowerCase()} cars from the DriveGenie
+          database.
+        </p>
+      </div>
