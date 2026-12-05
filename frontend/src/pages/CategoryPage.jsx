@@ -117,5 +117,32 @@ Seats: ${car.seats}`
         <div className="empty-state">
           <h3>Car database unavailable</h3>
           <p>{carsError}</p>
+          
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={refreshCars}
+          >
+            Try Again
+          </button>
+        </div>
+      )}
+
+      {!loadingCars && !carsError && sortedCars.length === 0 && (
+        <div className="empty-state">
+          <h3>No {category} cars are available yet</h3>
+          <p>
+            New inventory added to the database will automatically appear here.
+          </p>
+
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={() => navigate("/")}
+          >
+            Browse All Cars
+          </button>
+        </div>
+      )}
 
 
