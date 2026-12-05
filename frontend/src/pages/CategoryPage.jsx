@@ -177,5 +177,25 @@ Seats: ${car.seats}`
 
                   <h3>{car.name}</h3>
                   <h2>{car.price}</h2>
+                  
+                  <div className="car-details">
+                    <span>
+                      <FaGasPump />
+                      {car.fuel}
+                    </span>
+
+                    <span>
+                      <FaUsers />
+                      {car.seats}
+                    </span>
+                  </div>
+
+                  <button
+                    className="view-btn"
+                    onClick={() => onViewDetails(car)}
+                  >
+                    View Details
+                  </button>
+
 
 
