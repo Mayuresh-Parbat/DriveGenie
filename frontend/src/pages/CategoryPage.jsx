@@ -144,5 +144,38 @@ Seats: ${car.seats}`
           </button>
         </div>
       )}
+      
+      {!loadingCars && !carsError && sortedCars.length > 0 && (
+        <div className="car-grid">
+          {sortedCars.map((car) => {
+            const isFavorite = favorites.some(
+              (item) => item.id === car.id
+            );
+
+            const isCompared = compareCars.some(
+              (item) => item.id === car.id
+            );
+
+            return (
+              <div className="car-card" key={car.id}>
+                <div className="car-image-wrapper">
+                  <div className="new-badge">NEW</div>
+
+                  <img src={car.image} alt={car.name} />
+
+                  <button
+                    className="wishlist-btn"
+                    onClick={() => onToggleFavorite(car)}
+                    aria-label={`Toggle ${car.name} wishlist`}
+                  >
+                    {isFavorite ? "❤️" : "🤍"}
+                  </button>
+                </div>
+
+                <div className="car-info">
+                  <p className="car-category">{car.category}</p>
+
+                  <h3>{car.name}</h3>
+                  <h2>{car.price}</h2>
 
 
