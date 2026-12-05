@@ -90,4 +90,32 @@ Seats: ${car.seats}`
               <option value="high-to-low">Price: High to Low</option>
               <option value="rating">Rating: High to Low</option>
             </select>
+            
+            <button
+              type="button"
+              className="reset-filter-btn"
+              onClick={() => setSortBy("recommended")}
+            >
+              Reset Sort
+            </button>
+          </div>
+
+          <p className="result-count">
+            Showing {sortedCars.length} {category} cars
+          </p>
+        </div>
+      )}
+
+      {loadingCars && (
+        <div className="empty-state">
+          <h3>Loading {category} cars...</h3>
+          <p>DriveGenie is retrieving vehicles from the database.</p>
+        </div>
+      )}
+
+      {!loadingCars && carsError && (
+        <div className="empty-state">
+          <h3>Car database unavailable</h3>
+          <p>{carsError}</p>
+
 
