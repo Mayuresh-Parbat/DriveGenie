@@ -196,6 +196,31 @@ Seats: ${car.seats}`
                   >
                     View Details
                   </button>
+                  
+                  <button
+                    className="share-btn"
+                    onClick={() => copyDetails(car)}
+                  >
+                    📋 Copy Details
+                  </button>
+
+                  <button
+                    className="compare-btn"
+                    onClick={() => onCompare(car)}
+                  >
+                    {isCompared ? "✓ Selected" : "⚖ Compare"}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </main>
+  );
+}
+
+export default CategoryPage;
 
 
 
