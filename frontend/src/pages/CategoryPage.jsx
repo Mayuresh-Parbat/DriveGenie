@@ -76,3 +76,18 @@ Seats: ${car.seats}`
           database.
         </p>
       </div>
+      
+      {!loadingCars && !carsError && (
+        <div className="filter-panel">
+          <div className="filter-controls">
+            <select
+              value={sortBy}
+              onChange={(event) => setSortBy(event.target.value)}
+              className="filter-select"
+            >
+              <option value="recommended">Sort by: Recommended</option>
+              <option value="low-to-high">Price: Low to High</option>
+              <option value="high-to-low">Price: High to Low</option>
+              <option value="rating">Rating: High to Low</option>
+            </select>
+
