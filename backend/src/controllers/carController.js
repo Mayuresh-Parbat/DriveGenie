@@ -51,3 +51,41 @@ async function getCars(req, res, next) {
     next(error);
   }
 }
+
+async function getCarById(req, res, next) {
+  try {
+    const car = await Car.findOne({
+      legacyId: Number(req.params.id),
+    });
+
+    if (!car) {
+      return res.status(404).json({
+        message: "Car not found.",
+      });
+    }
+
+    res.status(200).json({ car });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function createCar(req, res, next) {
+  try {
+    const latestCar = await Car.findOne().sort({ legacyId: -1 });
+
+    const nextLegacyId = latestCar ? latestCar.legacyId + 1 : 1;
+
+    const car = await Car.create({
+      ...req.body,
+      legacyId: nextLegacyId,
+    });
+
+    res.status(201).json({
+      message: "Car created successfully.",
+      car,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
