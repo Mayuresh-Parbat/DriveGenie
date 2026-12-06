@@ -40,3 +40,37 @@ function Recommendation() {
           <p>DriveGenie is retrieving cars from the database.</p>
         </div>
       )}
+      
+      {!loadingCars && carsError && (
+        <div className="empty-state">
+          <h3>Recommendations unavailable</h3>
+          <p>{carsError}</p>
+
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={refreshCars}
+          >
+            Try Again
+          </button>
+        </div>
+      )}
+
+      {!loadingCars && !carsError && (
+        <>
+          <div className="recommendation-box">
+            <div className="recommendation-grid">
+              <div className="input-group">
+                <label>Maximum Budget (Cr)</label>
+
+                <select
+                  value={budget}
+                  onChange={(event) => setBudget(event.target.value)}
+                >
+                  <option value="">Select Budget</option>
+                  <option value="2">Up to ₹2 Cr</option>
+                  <option value="5">Up to ₹5 Cr</option>
+                  <option value="10">Up to ₹10 Cr</option>
+                </select>
+              </div>
+
