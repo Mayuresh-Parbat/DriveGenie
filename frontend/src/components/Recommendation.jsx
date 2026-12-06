@@ -73,4 +73,36 @@ function Recommendation() {
                   <option value="10">Up to ₹10 Cr</option>
                 </select>
               </div>
+              
+              <div className="input-group">
+                <label>Fuel Type</label>
+
+                <select
+                  value={fuelType}
+                  onChange={(event) => setFuelType(event.target.value)}
+                >
+                  <option value="">Any</option>
+                  <option value="Petrol">Petrol</option>
+                  <option value="Electric">Electric</option>
+                  <option value="Luxury">Luxury</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="recommend-btn"
+              onClick={recommendCars}
+            >
+              Find My Cars
+            </button>
+          </div>
+
+          {hasSearched && recommendedCars.length === 0 && (
+            <div className="empty-state">
+              <h3>No matching cars found</h3>
+              <p>Try selecting a higher budget or another fuel type.</p>
+            </div>
+          )}
+
 
