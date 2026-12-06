@@ -140,5 +140,45 @@ function CarDetails({
             <button className="view-btn" onClick={goToCalculator}>
               Calculate EMI
             </button>
+            
+            <button className="share-btn" onClick={() => onCompare(car)}>
+              {isCompared ? "✓ Selected for Compare" : "⚖ Compare Car"}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <CarFitAssistant car={car} />
+
+      {similarCars.length > 0 && (
+        <section className="similar-cars-section">
+          <div className="section-header">
+            <h2>Similar Cars</h2>
+            <p>Explore more premium {car.category.toLowerCase()} cars</p>
+          </div>
+
+          <div className="similar-cars-grid">
+            {similarCars.map((similarCar) => (
+              <button
+                className="similar-car-card"
+                key={similarCar.id}
+                onClick={() => onOpenCar(similarCar)}
+              >
+                <img src={similarCar.image} alt={similarCar.name} />
+
+                <div>
+                  <h3>{similarCar.name}</h3>
+                  <p>{similarCar.price}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}
+
+export default CarDetails;
 
           
