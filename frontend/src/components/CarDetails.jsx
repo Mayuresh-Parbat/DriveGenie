@@ -102,3 +102,43 @@ function CarDetails({
               {isFavorite ? "❤️" : "🤍"}
             </button>
           </div>
+          
+          <h2 className="details-price">{car.price}</h2>
+
+          <p className="details-description">
+            {car.description ||
+              `Discover premium performance, refined luxury, and exceptional engineering with the ${car.name}.`}
+          </p>
+
+          <div className="spec-grid">
+            <div className="spec-card">
+              <FaGasPump />
+              <span>Fuel Type</span>
+              <strong>{car.fuel}</strong>
+            </div>
+
+            <div className="spec-card">
+              <FaUsers />
+              <span>Seating</span>
+              <strong>{car.seats}</strong>
+            </div>
+
+            <div className="spec-card">
+              <FaTachometerAlt />
+              <span>Top Speed</span>
+              <strong>{car.topSpeed}</strong>
+            </div>
+
+            <div className="spec-card">
+              <FaHorseHead />
+              <span>Power</span>
+              <strong>{car.horsepower}</strong>
+            </div>
+          </div>
+
+          <div className="details-actions">
+            <button className="view-btn" onClick={goToCalculator}>
+              Calculate EMI
+            </button>
+
+          
