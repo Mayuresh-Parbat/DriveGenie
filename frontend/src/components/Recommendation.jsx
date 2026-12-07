@@ -104,5 +104,38 @@ function Recommendation() {
               <p>Try selecting a higher budget or another fuel type.</p>
             </div>
           )}
+          
+          {recommendedCars.length > 0 && (
+            <div className="recommend-grid">
+              {recommendedCars.map((car) => (
+                <article className="recommend-card" key={car.id}>
+                  <img src={car.image} alt={car.name} />
+
+                  <div className="recommend-info">
+                    <p className="car-category">{car.category}</p>
+                    <h3>{car.name}</h3>
+                    <h2>{car.price}</h2>
+                    <p>{car.fuel}</p>
+
+                    <button
+                      type="button"
+                      className="view-btn"
+                      onClick={() => navigate(`/cars/${car.id}`)}
+                    >
+                      View Details
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+export default Recommendation;
+          
 
 
