@@ -52,4 +52,18 @@ function TrendingCars() {
               <img src={car.image} alt={car.name} />
 
               <div className="trending-info">
+                <p className="car-category">{car.category}</p>
+                <h3>{car.name}</h3>
+                <h2>{car.price}</h2>
+                <p>⭐ {car.rating} / 5.0</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default TrendingCars;
 
