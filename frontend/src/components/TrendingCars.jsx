@@ -42,4 +42,14 @@ function TrendingCars() {
         <div className="trending-grid">
           {trendingCars.map((car, index) => (
             <button
+              type="button"
+              className="trending-card"
+              key={car.id}
+              onClick={() => navigate(`/cars/${car.id}`)}
+            >
+              <div className="trending-badge">#{index + 1}</div>
+
+              <img src={car.image} alt={car.name} />
+
+              <div className="trending-info">
 
