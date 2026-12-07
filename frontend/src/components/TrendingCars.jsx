@@ -27,4 +27,19 @@ function TrendingCars() {
         <div className="empty-state">
           <h3>Trending cars unavailable</h3>
           <p>{carsError}</p>
+          
+          <button
+            type="button"
+            className="reset-filter-btn"
+            onClick={refreshCars}
+          >
+            Try Again
+          </button>
+        </div>
+      )}
+
+      {!loadingCars && !carsError && (
+        <div className="trending-grid">
+          {trendingCars.map((car, index) => (
+            <button
 
