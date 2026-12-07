@@ -10,3 +10,21 @@ function TrendingCars() {
     .slice(0, 3);
 
   return (
+        <section className="trending">
+      <div className="section-header">
+        <h2>🔥 Trending This Week</h2>
+        <p>Top-rated luxury cars on DriveGenie.</p>
+      </div>
+
+      {loadingCars && (
+        <div className="empty-state">
+          <h3>Loading trending cars...</h3>
+          <p>DriveGenie is retrieving the latest inventory.</p>
+        </div>
+      )}
+
+      {!loadingCars && carsError && (
+        <div className="empty-state">
+          <h3>Trending cars unavailable</h3>
+          <p>{carsError}</p>
+
