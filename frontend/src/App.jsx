@@ -146,6 +146,30 @@ function App() {
             />
           }
         />
+        
+        <Route
+          path="/cars/:carId"
+          element={
+            <CarDetails
+              favorites={freshFavorites}
+              compareCars={freshCompareCars}
+              onToggleFavorite={toggleFavorite}
+              onCompare={handleCompare}
+              onOpenCar={handleViewDetails}
+            />
+          }
+        />
+
+        <Route path="/admin/cars" element={<AdminCarsPage />} />
+      </Routes>
+
+      <BackToTop show={showTop} />
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
 
 
 
