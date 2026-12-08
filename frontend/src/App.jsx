@@ -96,5 +96,26 @@ function App() {
 
   const handleCompare = (car) => {
     const exists = compareCars.some((item) => item.id === car.id);
+    
+    if (exists) {
+      setCompareCars(compareCars.filter((item) => item.id !== car.id));
+      return;
+    }
+
+    if (compareCars.length >= 2) {
+      alert("You can compare only 2 cars");
+      return;
+    }
+
+    setCompareCars([...compareCars, car]);
+  };
+
+  return (
+    <div className={`app ${theme}`}>
+      <Navbar
+        theme={theme}
+        favoritesCount={freshFavorites.length}
+        onToggleTheme={toggleTheme}
+      />
 
 
