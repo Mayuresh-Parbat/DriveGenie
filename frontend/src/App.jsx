@@ -76,4 +76,25 @@ function App() {
 
   const addToRecent = (car) => {
     const exists = recentCars.some((item) => item.id === car.id);
+    
+    if (exists) {
+      setRecentCars([
+        car,
+        ...recentCars.filter((item) => item.id !== car.id),
+      ]);
+      return;
+    }
+
+    setRecentCars([car, ...recentCars].slice(0, 6));
+  };
+
+  const handleViewDetails = (car) => {
+    addToRecent(car);
+    navigate(`/cars/${car.id}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleCompare = (car) => {
+    const exists = compareCars.some((item) => item.id === car.id);
+
 
