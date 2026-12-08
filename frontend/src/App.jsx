@@ -117,5 +117,35 @@ function App() {
         favoritesCount={freshFavorites.length}
         onToggleTheme={toggleTheme}
       />
+      
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Home
+              favorites={freshFavorites}
+              compareCars={freshCompareCars}
+              recentCars={freshRecentCars}
+              onToggleFavorite={toggleFavorite}
+              onCompare={handleCompare}
+              onViewDetails={handleViewDetails}
+              onClearFavorites={() => setFavorites([])}
+            />
+          }
+        />
+
+        <Route
+          path="/cars/category/:categoryName"
+          element={
+            <CategoryPage
+              favorites={freshFavorites}
+              compareCars={freshCompareCars}
+              onToggleFavorite={toggleFavorite}
+              onCompare={handleCompare}
+              onViewDetails={handleViewDetails}
+            />
+          }
+        />
+
 
 
