@@ -52,3 +52,28 @@ function App() {
       return latestCar || savedCar;
     });
   };
+  
+  const freshFavorites = getFreshCarData(favorites);
+  const freshCompareCars = getFreshCarData(compareCars);
+  const freshRecentCars = getFreshCarData(recentCars);
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) =>
+      currentTheme === "dark" ? "light" : "dark"
+    );
+  };
+
+  const toggleFavorite = (car) => {
+    const exists = favorites.some((item) => item.id === car.id);
+
+    if (exists) {
+      setFavorites(favorites.filter((item) => item.id !== car.id));
+      return;
+    }
+
+    setFavorites([...favorites, car]);
+  };
+
+  const addToRecent = (car) => {
+    const exists = recentCars.some((item) => item.id === car.id);
+
