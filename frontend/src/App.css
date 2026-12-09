@@ -2054,3 +2054,32 @@ select {
   color: var(--muted, #a8b2c9);
   font-size: 0.85rem;
 }
+
+.admin-form-card,
+.admin-list-section {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--border, #28354d);
+  border-radius: 24px;
+  background: var(--surface, #121c2d);
+  box-shadow: var(--shadow, 0 16px 45px rgba(0, 0, 0, 0.2));
+}
+
+.admin-form-title,
+.admin-list-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-form-title h2,
+.admin-list-heading h2 {
+  margin: 0;
+  color: var(--text, #f7f9ff);
+}
+
+.admin-form-title p,
+.admin-list-heading p {
+  margin: 0.45rem 0 1.5rem;
+  color: var(--muted, #a8b2c9);
+}
