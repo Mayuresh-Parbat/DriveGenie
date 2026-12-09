@@ -2083,3 +2083,109 @@ select {
   margin: 0.45rem 0 1.5rem;
   color: var(--muted, #a8b2c9);
 }
+
+.admin-car-form {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-car-form label {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.55rem;
+  color: var(--muted, #a8b2c9);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.admin-car-form input,
+.admin-car-form select,
+.admin-car-form textarea,
+.fit-form select {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-height: 52px;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--border, #28354d);
+  border-radius: 12px;
+  outline: none;
+  background: var(--input, #0e1727) !important;
+  color: var(--text, #f7f9ff) !important;
+  font: inherit;
+}
+
+.admin-car-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.admin-car-form input::placeholder,
+.admin-car-form textarea::placeholder {
+  color: var(--muted, #a8b2c9);
+}
+
+.admin-car-form input:focus,
+.admin-car-form select:focus,
+.admin-car-form textarea:focus,
+.fit-form select:focus {
+  border-color: var(--primary, #84ebcd);
+  box-shadow: 0 0 0 3px rgba(132, 235, 205, 0.12);
+}
+
+.app.dark select option {
+  background: #101a2a;
+  color: #f7f9ff;
+}
+
+.admin-full-width,
+.admin-submit-btn {
+  grid-column: 1 / -1;
+}
+
+.admin-submit-btn {
+  min-height: 54px;
+}
+
+.admin-status {
+  margin: 1rem 0 0;
+  font-weight: 800;
+}
+
+.admin-status.success {
+  color: var(--primary, #84ebcd);
+}
+
+.admin-status.error {
+  color: #ff8f8f;
+}
+
+.admin-cancel-btn,
+.admin-refresh-btn,
+.admin-edit-btn,
+.admin-delete-btn {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border, #28354d);
+  border-radius: 10px;
+  background: var(--input, #0e1727);
+  color: var(--text, #f7f9ff);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.admin-cancel-btn:hover,
+.admin-refresh-btn:hover,
+.admin-edit-btn:hover {
+  border-color: var(--primary, #84ebcd);
+  color: var(--primary, #84ebcd);
+}
+
+.admin-delete-btn {
+  border-color: rgba(255, 117, 117, 0.42);
+  color: #ff9898;
+}
+
+.admin-delete-btn:hover {
+  background: rgba(255, 117, 117, 0.12);
+}
