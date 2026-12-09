@@ -14,7 +14,7 @@ import { useCars } from "./context/CarsContext";
 
 function App() {
   const navigate = useNavigate();
-  const { cars } = useCars();
+const { cars, loadingCars, carsError } = useCars();
 
   const [theme, setTheme] = useLocalStorage("drivegenie-theme", "dark");
 
@@ -46,13 +46,17 @@ function App() {
   }, []);
 
   const getFreshCarData = (savedCars) => {
-    return savedCars.map((savedCar) => {
-      const latestCar = cars.find((car) => car.id === savedCar.id);
+  if (loadingCars || carsError) {
+    return savedCars;
+  }
 
-      return latestCar || savedCar;
-    });
-  };
-  
+  return savedCars
+    .map((savedCar) =>
+      cars.find((car) => car.id === savedCar.id)
+    )
+    .filter(Boolean);
+};
+
   const freshFavorites = getFreshCarData(favorites);
   const freshCompareCars = getFreshCarData(compareCars);
   const freshRecentCars = getFreshCarData(recentCars);
@@ -76,100 +80,14 @@ function App() {
 
   const addToRecent = (car) => {
     const exists = recentCars.some((item) => item.id === car.id);
-    
-    if (exists) {
-      setRecentCars([
-        car,
-        ...recentCars.filter((item) => item.id !== car.id),
-      ]);
-      return;
-    }
 
-    setRecentCars([car, ...recentCars].slice(0, 6));
-  };
+        if (exists) {
+          setRecentCars([
+            car,
+            ...recentCars.filter((item) => item.id !== car.id),
+          ]);
+          return;
+        }
 
-  const handleViewDetails = (car) => {
-    addToRecent(car);
-    navigate(`/cars/${car.id}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleCompare = (car) => {
-    const exists = compareCars.some((item) => item.id === car.id);
-    
-    if (exists) {
-      setCompareCars(compareCars.filter((item) => item.id !== car.id));
-      return;
-    }
-
-    if (compareCars.length >= 2) {
-      alert("You can compare only 2 cars");
-      return;
-    }
-
-    setCompareCars([...compareCars, car]);
-  };
-
-  return (
-    <div className={`app ${theme}`}>
-      <Navbar
-        theme={theme}
-        favoritesCount={freshFavorites.length}
-        onToggleTheme={toggleTheme}
-      />
-      
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Home
-              favorites={freshFavorites}
-              compareCars={freshCompareCars}
-              recentCars={freshRecentCars}
-              onToggleFavorite={toggleFavorite}
-              onCompare={handleCompare}
-              onViewDetails={handleViewDetails}
-              onClearFavorites={() => setFavorites([])}
-            />
-          }
-        />
-
-        <Route
-          path="/cars/category/:categoryName"
-          element={
-            <CategoryPage
-              favorites={freshFavorites}
-              compareCars={freshCompareCars}
-              onToggleFavorite={toggleFavorite}
-              onCompare={handleCompare}
-              onViewDetails={handleViewDetails}
-            />
-          }
-        />
-        
-        <Route
-          path="/cars/:carId"
-          element={
-            <CarDetails
-              favorites={freshFavorites}
-              compareCars={freshCompareCars}
-              onToggleFavorite={toggleFavorite}
-              onCompare={handleCompare}
-              onOpenCar={handleViewDetails}
-            />
-          }
-        />
-
-        <Route path="/admin/cars" element={<AdminCarsPage />} />
-      </Routes>
-
-      <BackToTop show={showTop} />
-      <Footer />
-    </div>
-  );
-}
-
-export default App;
-
-
-
+        setRecentCars([car, ...recentCars].slice(0, 6));
+      };
