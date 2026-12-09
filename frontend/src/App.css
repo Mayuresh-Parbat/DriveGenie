@@ -2009,4 +2009,48 @@ select {
   color: #182230;
   background: #edf1f7;
 }
->>>>>>> 6cb6e69 (Added new features)
+
+.admin-page {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0 5rem;
+}
+
+.admin-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.admin-heading h1 {
+  margin: 0;
+  color: var(--text, #f7f9ff);
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.admin-heading > div > p:last-child {
+  margin: 0.75rem 0 0;
+  color: var(--muted, #a8b2c9);
+}
+
+.admin-inventory-count {
+  min-width: 155px;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border, #28354d);
+  border-radius: 18px;
+  background: var(--surface, #121c2d);
+  text-align: center;
+}
+
+.admin-inventory-count strong {
+  display: block;
+  color: var(--primary, #84ebcd);
+  font-size: 2rem;
+}
+
+.admin-inventory-count span {
+  color: var(--muted, #a8b2c9);
+  font-size: 0.85rem;
+}
