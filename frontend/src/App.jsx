@@ -91,3 +91,86 @@ const { cars, loadingCars, carsError } = useCars();
 
         setRecentCars([car, ...recentCars].slice(0, 6));
       };
+  
+      const handleViewDetails = (car) => {
+        addToRecent(car);
+        navigate(`/cars/${car.id}`);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const handleCompare = (car) => {
+        const exists = compareCars.some((item) => item.id === car.id);
+
+    if (exists) {
+      setCompareCars(compareCars.filter((item) => item.id !== car.id));
+      return;
+    }
+
+    if (compareCars.length >= 2) {
+      alert("You can compare only 2 cars");
+      return;
+    }
+
+    setCompareCars([...compareCars, car]);
+  };
+
+  return (
+    <div className={`app ${theme}`}>
+      <Navbar
+        theme={theme}
+        favoritesCount={freshFavorites.length}
+        onToggleTheme={toggleTheme}
+      />
+
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Home
+              favorites={freshFavorites}
+              compareCars={freshCompareCars}
+              recentCars={freshRecentCars}
+              onToggleFavorite={toggleFavorite}
+              onCompare={handleCompare}
+              onViewDetails={handleViewDetails}
+              onClearFavorites={() => setFavorites([])}
+            />
+          }
+        />
+
+        <Route
+          path="/cars/category/:categoryName"
+          element={
+            <CategoryPage
+              favorites={freshFavorites}
+              compareCars={freshCompareCars}
+              onToggleFavorite={toggleFavorite}
+              onCompare={handleCompare}
+              onViewDetails={handleViewDetails}
+            />
+          }
+        />
+
+        <Route
+          path="/cars/:carId"
+          element={
+            <CarDetails
+              favorites={freshFavorites}
+              compareCars={freshCompareCars}
+              onToggleFavorite={toggleFavorite}
+              onCompare={handleCompare}
+              onOpenCar={handleViewDetails}
+            />
+          }
+        />
+
+        <Route path="/admin/cars" element={<AdminCarsPage />} />
+      </Routes>
+
+      <BackToTop show={showTop} />
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
