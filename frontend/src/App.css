@@ -2189,3 +2189,115 @@ select {
 .admin-delete-btn:hover {
   background: rgba(255, 117, 117, 0.12);
 }
+
+.admin-delete-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.admin-list-section {
+  margin-top: 2rem;
+}
+
+.admin-car-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.admin-car-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border, #28354d);
+  border-radius: 16px;
+  background: var(--input, #0e1727);
+}
+
+.admin-car-row img {
+  width: 105px;
+  height: 75px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.admin-car-summary {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-car-summary p {
+  margin: 0;
+  color: var(--primary, #84ebcd);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.admin-car-summary h3 {
+  margin: 0.35rem 0;
+  overflow: hidden;
+  color: var(--text, #f7f9ff);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-car-summary span {
+  color: var(--muted, #a8b2c9);
+  font-size: 0.9rem;
+}
+
+.admin-car-actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.fit-assistant {
+  background: var(--surface, #121c2d);
+}
+
+.fit-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.fit-form label {
+  display: grid;
+  gap: 0.55rem;
+  color: var(--muted, #a8b2c9);
+  font-weight: 800;
+}
+
+@media (max-width: 700px) {
+  .admin-heading,
+  .admin-form-title,
+  .admin-list-heading,
+  .admin-car-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-inventory-count {
+    width: 100%;
+  }
+
+  .admin-car-form,
+  .fit-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-car-row img {
+    width: 100%;
+    height: 180px;
+  }
+
+  .admin-car-actions {
+    width: 100%;
+  }
+
+  .admin-car-actions button {
+    flex: 1;
+  }
+}
