@@ -16,3 +16,32 @@ function AccountMenu() {
         <span>Account</span>
         <span className="account-arrow">{isOpen ? "▲" : "▼"}</span>
       </button>
+      
+      {isOpen && (
+        <div className="account-dropdown">
+          <div className="account-dropdown-header">
+            <p>DriveGenie Account</p>
+            <span>Save cars and manage your journey.</span>
+          </div>
+
+          <Link to="/signup" onClick={() => setIsOpen(false)}>
+            <span>✨</span>
+            Sign Up
+          </Link>
+
+          <Link to="/signin" onClick={() => setIsOpen(false)}>
+            <span>🔐</span>
+            Sign In
+          </Link>
+
+          <Link to="/wishlist" onClick={() => setIsOpen(false)}>
+            <span>❤️</span>
+            My Wishlist
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default AccountMenu;
