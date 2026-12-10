@@ -70,3 +70,37 @@ function Navbar({ theme, favoritesCount, onToggleTheme }) {
         rootMargin: "-25% 0px -60% 0px",
       }
     );
+    
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
+  const goToSection = (sectionId) => {
+    setMenuOpen(false);
+    setActiveSection(sectionId);
+
+    if (location.pathname !== "/") {
+      navigate(`/#${sectionId}`);
+
+      window.setTimeout(() => {
+        document
+          .getElementById(sectionId)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+
+      return;
+    }
+
+    document
+      .getElementById(sectionId)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const goHome = () => {
+    setMenuOpen(false);
+    setActiveSection("home");
+
+    if (location.pathname !== "/") {
+      navigate("/");
+    }
