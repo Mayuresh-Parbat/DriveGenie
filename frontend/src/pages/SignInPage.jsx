@@ -78,3 +78,37 @@ function SignInPage() {
                 required
               />
             </label>
+            
+            <label>
+              Password
+              <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                value={formData.password}
+                onChange={handleChange}
+                required
+              />
+            </label>
+
+            {message && <p className="auth-message">{message}</p>}
+
+            <button className="auth-submit-btn" type="submit">
+              Sign In Securely
+            </button>
+          </form>
+
+          <p className="auth-switch-text">
+            New to DriveGenie? <Link to="/signup">Create an account</Link>
+          </p>
+
+          <button className="auth-back-link" onClick={() => navigate("/")}>
+            ← Back to DriveGenie
+          </button>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export default SignInPage;
