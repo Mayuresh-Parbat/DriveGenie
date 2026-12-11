@@ -71,5 +71,56 @@ function SignUpPage() {
             <h2>Join DriveGenie</h2>
             <p>Create your personal car discovery profile.</p>
           </div>
+          
+          <form onSubmit={handleSubmit} className="auth-form">
+            <label>
+              Full Name
+              <input
+                type="text"
+                name="fullName"
+                placeholder="Enter your full name"
+                value={formData.fullName}
+                onChange={handleChange}
+                required
+              />
+            </label>
+
+            <label>
+              Email Address
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </label>
+
+            <label>
+              Password
+              <input
+                type="password"
+                name="password"
+                placeholder="Create a strong password"
+                value={formData.password}
+                onChange={handleChange}
+                minLength="6"
+                required
+              />
+            </label>
+
+            <label>
+              Confirm Password
+              <input
+                type="password"
+                name="confirmPassword"
+                placeholder="Re-enter your password"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                minLength="6"
+                required
+              />
+            </label>
 
 
