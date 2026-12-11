@@ -46,3 +46,35 @@ function SignInPage() {
               <strong>Premium</strong>
               <span>car discovery</span>
             </div>
+            
+            <div>
+              <strong>Smart</strong>
+              <span>recommendations</span>
+            </div>
+
+            <div>
+              <strong>Secure</strong>
+              <span>account access</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="auth-card">
+          <div className="auth-card-heading">
+            <p className="auth-eyebrow">SIGN IN</p>
+            <h2>Welcome back</h2>
+            <p>Enter your details to continue.</p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="auth-form">
+            <label>
+              Email Address
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </label>
