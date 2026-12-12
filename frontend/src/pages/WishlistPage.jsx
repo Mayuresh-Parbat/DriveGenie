@@ -114,6 +114,25 @@ function WishlistPage({ favorites, onToggleFavorite, onViewDetails }) {
                     <span>{car.seats}</span>
                     <span>{car.horsepower}</span>
                   </div>
+                  
+                  <button
+                    type="button"
+                    className="wishlist-details-btn"
+                    onClick={() => onViewDetails(car)}
+                  >
+                    Explore Vehicle <span>→</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
+
+export default WishlistPage;
 
 
 
