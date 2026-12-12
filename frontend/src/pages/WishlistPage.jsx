@@ -75,5 +75,29 @@ function WishlistPage({ favorites, onToggleFavorite, onViewDetails }) {
             <p>
               Tap the heart on any car to save it here for later comparison.
             </p>
+            
+            <button
+              type="button"
+              className="wishlist-explore-btn"
+              onClick={() => navigate("/")}
+            >
+              Browse Premium Cars
+            </button>
+          </div>
+        ) : (
+          <div className="wishlist-premium-grid">
+            {wishlistCars.map((car) => (
+              <article className="wishlist-premium-card" key={car.id}>
+                <div className="wishlist-image-wrap">
+                  <img src={car.image} alt={car.name} />
+
+                  <button
+                    type="button"
+                    className="wishlist-remove-heart"
+                    onClick={() => onToggleFavorite(car)}
+                    aria-label={`Remove ${car.name} from wishlist`}
+                  >
+                    ♥
+                  </button>
 
 
