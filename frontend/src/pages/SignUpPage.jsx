@@ -122,5 +122,27 @@ function SignUpPage() {
                 required
               />
             </label>
+            
+            {message && <p className="auth-message">{message}</p>}
+
+            <button className="auth-submit-btn" type="submit">
+              Create Account
+            </button>
+          </form>
+
+          <p className="auth-switch-text">
+            Already have an account? <Link to="/signin">Sign In</Link>
+          </p>
+
+          <button className="auth-back-link" onClick={() => navigate("/")}>
+            ← Back to DriveGenie
+          </button>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export default SignUpPage;
 
 
