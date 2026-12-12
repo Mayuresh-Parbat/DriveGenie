@@ -54,4 +54,26 @@ function WishlistPage({ favorites, onToggleFavorite, onViewDetails }) {
                   } saved`}
             </h2>
           </div>
+          
+          {wishlistCars.length > 0 && (
+            <button
+              type="button"
+              className="wishlist-clear-btn"
+              onClick={() => {
+                wishlistCars.forEach((car) => onToggleFavorite(car));
+              }}
+            >
+              Clear Wishlist
+            </button>
+          )}
+        </div>
+
+        {wishlistCars.length === 0 ? (
+          <div className="wishlist-empty-state">
+            <div className="wishlist-empty-icon">♡</div>
+            <h2>Start building your dream garage.</h2>
+            <p>
+              Tap the heart on any car to save it here for later comparison.
+            </p>
+
 
