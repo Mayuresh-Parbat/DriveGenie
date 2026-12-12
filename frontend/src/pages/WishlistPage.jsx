@@ -99,5 +99,21 @@ function WishlistPage({ favorites, onToggleFavorite, onViewDetails }) {
                   >
                     ♥
                   </button>
+                  
+                  <span className="wishlist-category">{car.category}</span>
+                </div>
+
+                <div className="wishlist-premium-card-content">
+                  <div>
+                    <h3>{car.name}</h3>
+                    <p className="wishlist-price">{car.price}</p>
+                  </div>
+
+                  <div className="wishlist-specs">
+                    <span>{car.fuel}</span>
+                    <span>{car.seats}</span>
+                    <span>{car.horsepower}</span>
+                  </div>
+
 
 
