@@ -125,6 +125,37 @@ function AdminCarsPage() {
       setSubmitting(false);
     }
   };
+  
+    const handleDelete = async (car) => {
+      const shouldDelete = window.confirm(
+        `Delete "${car.name}" from the DriveGenie database?`
+      );
+
+      if (!shouldDelete) {
+        return;
+      }
+
+      try {
+        setDeletingCarId(car.id);
+        setStatus("");
+        setStatusType("");
+
+        await deleteCar(car.id);
+        await refreshCars();
+
+        if (editingCarId === car.id) {
+          resetForm();
+        }
+
+        setStatus(`${car.name} was deleted successfully.`);
+        setStatusType("success");
+      } catch (error) {
+      setStatus(error.message || "Could not delete the car.");
+      setStatusType("error");
+    } finally {
+      setDeletingCarId(null);
+    }
+  };
 
 
 
