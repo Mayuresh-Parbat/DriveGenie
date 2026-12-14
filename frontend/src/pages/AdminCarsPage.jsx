@@ -156,6 +156,34 @@ function AdminCarsPage() {
       setDeletingCarId(null);
     }
   };
+  
+  return (
+    <main className="admin-page">
+      <div className="admin-heading">
+        <div>
+          <p className="fit-eyebrow">DEVELOPMENT ADMIN</p>
+          <h1>Manage DriveGenie Cars</h1>
+          <p>
+            Add, edit, or remove inventory stored in MongoDB.
+          </p>
+        </div>
+
+        <div className="admin-inventory-count">
+          <strong>{loadingCars ? "..." : cars.length}</strong>
+          <span>Cars in database</span>
+        </div>
+      </div>
+
+      <section className="admin-form-card">
+        <div className="admin-form-title">
+          <div>
+            <h2>{editingCarId ? "Edit Car" : "Add New Car"}</h2>
+            <p>
+              {editingCarId
+                ? "Update the selected car and save your changes."
+                : "New inventory will automatically appear throughout the website."}
+            </p>
+          </div>
 
 
 
