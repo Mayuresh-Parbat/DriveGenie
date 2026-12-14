@@ -91,5 +91,40 @@ function AdminCarsPage() {
       isFeatured: true,
     };
   };
+  
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      setSubmitting(true);
+      setStatus("");
+      setStatusType("");
+
+      const carPayload = getPayload();
+
+      if (editingCarId) {
+        await updateCar(editingCarId, carPayload);
+
+        setStatus("Car updated successfully across DriveGenie.");
+      } else {
+        await createCar(carPayload);
+
+        setStatus("Car added successfully to the DriveGenie database.");
+      }
+
+      setStatusType("success");
+
+      await refreshCars();
+
+      setFormData(emptyForm);
+      setEditingCarId(null);
+    } catch (error) {
+      setStatus(error.message || "Could not save the car.");
+      setStatusType("error");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
 
 
