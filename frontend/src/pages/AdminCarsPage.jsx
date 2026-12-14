@@ -62,4 +62,34 @@ function AdminCarsPage() {
       image: car.image,
       description: car.description || "",
     });
+    
+    setStatus("");
+    setStatusType("");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
+  const getPayload = () => {
+    const seatingCapacity = Number(formData.seatingCapacity);
+
+    return {
+      name: formData.name.trim(),
+      category: formData.category,
+      price: formData.price.trim(),
+      priceInCrores: Number(formData.priceInCrores),
+      fuel: formData.fuel,
+      seats: `${seatingCapacity} Seats`,
+      seatingCapacity,
+      topSpeed: formData.topSpeed.trim(),
+      horsepower: formData.horsepower.trim(),
+      rating: Number(formData.rating),
+      image: formData.image.trim(),
+      description: formData.description.trim(),
+      isFeatured: true,
+    };
+  };
+
 
