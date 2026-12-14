@@ -38,3 +38,28 @@ function AdminCarsPage() {
       [name]: value,
     }));
   };
+  
+  const resetForm = () => {
+    setFormData(emptyForm);
+    setEditingCarId(null);
+    setStatus("");
+    setStatusType("");
+  };
+
+  const startEdit = (car) => {
+    setEditingCarId(car.id);
+
+    setFormData({
+      name: car.name,
+      category: car.category,
+      price: car.price,
+      priceInCrores: String(car.priceInCrores),
+      fuel: car.fuel,
+      seatingCapacity: String(car.seatingCapacity),
+      topSpeed: car.topSpeed,
+      horsepower: car.horsepower,
+      rating: String(car.rating),
+      image: car.image,
+      description: car.description || "",
+    });
+
