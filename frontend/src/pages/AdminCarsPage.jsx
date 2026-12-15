@@ -273,6 +273,42 @@ function AdminCarsPage() {
               <option value="7">7 Seats</option>
             </select>
           </label>
+          
+          <label>
+            Top Speed
+            <input
+              name="topSpeed"
+              value={formData.topSpeed}
+              onChange={handleChange}
+              placeholder="e.g. 260 km/h"
+              required
+            />
+          </label>
+
+          <label>
+            Horsepower
+            <input
+              name="horsepower"
+              value={formData.horsepower}
+              onChange={handleChange}
+              placeholder="e.g. 750 HP"
+              required
+            />
+          </label>
+
+          <label>
+            Rating
+            <input
+              name="rating"
+              type="number"
+              min="0"
+              max="5"
+              step="0.1"
+              value={formData.rating}
+              onChange={handleChange}
+              required
+            />
+          </label>
 
 
 
