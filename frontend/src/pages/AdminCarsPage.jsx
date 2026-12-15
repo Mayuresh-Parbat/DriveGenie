@@ -309,6 +309,35 @@ function AdminCarsPage() {
               required
             />
           </label>
+          
+          <button
+            type="submit"
+            className="recommend-btn admin-submit-btn"
+            disabled={submitting}
+          >
+            {submitting
+              ? "Saving..."
+              : editingCarId
+                ? "Save Car Changes"
+                : "Add Car to Database"}
+          </button>
+        </form>
+
+        {status && (
+          <p className={`admin-status ${statusType}`}>
+            {status}
+          </p>
+        )}
+      </section>
+
+      <section className="admin-list-section">
+        <div className="admin-list-heading">
+          <div>
+            <h2>Current Inventory</h2>
+            <p>Cars currently stored in your MongoDB database.</p>
+          </div>
+
+          
 
 
 
