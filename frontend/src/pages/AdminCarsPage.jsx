@@ -366,6 +366,21 @@ function AdminCarsPage() {
             </button>
           </div>
         )}
+        
+        {!loadingCars && !carsError && (
+          <div className="admin-car-list">
+            {cars.map((car) => (
+              <article className="admin-car-row" key={car.id}>
+                <img src={car.image} alt={car.name} />
+
+                <div className="admin-car-summary">
+                  <p>{car.category} · {car.fuel}</p>
+                  <h3>{car.name}</h3>
+                  <span>
+                    {car.price} · ⭐ {car.rating}
+                  </span>
+                </div>
+
 
 
           
