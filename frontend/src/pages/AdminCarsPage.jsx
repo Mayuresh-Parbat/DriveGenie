@@ -215,6 +215,38 @@ function AdminCarsPage() {
               value={formData.category}
               onChange={handleChange}
             >
+                           <option value="SUV">SUV</option>
+              <option value="Sedan">Sedan</option>
+              <option value="Coupe">Coupe</option>
+              <option value="Electric">Electric</option>
+            </select>
+          </label>
+
+          <label>
+            Display Price
+            <input
+              name="price"
+              value={formData.price}
+              onChange={handleChange}
+              placeholder="e.g. ₹2.75 Cr"
+              required
+            />
+          </label>
+
+          <label>
+            Price in Crores
+            <input
+              name="priceInCrores"
+              type="number"
+              min="0"
+              step="0.1"
+              value={formData.priceInCrores}
+              onChange={handleChange}
+              placeholder="e.g. 2.75"
+              required
+            />
+          </label>
+
 
 
 
