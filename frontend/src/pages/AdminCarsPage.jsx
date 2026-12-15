@@ -336,6 +336,37 @@ function AdminCarsPage() {
             <h2>Current Inventory</h2>
             <p>Cars currently stored in your MongoDB database.</p>
           </div>
+          
+          <button
+            type="button"
+            className="admin-refresh-btn"
+            onClick={refreshCars}
+          >
+            Refresh Inventory
+          </button>
+        </div>
+
+        {loadingCars && (
+          <div className="empty-state">
+            <h3>Loading inventory...</h3>
+          </div>
+        )}
+
+        {!loadingCars && carsError && (
+          <div className="empty-state">
+            <h3>Could not load inventory</h3>
+            <p>{carsError}</p>
+
+            <button
+              type="button"
+              className="reset-filter-btn"
+              onClick={refreshCars}
+            >
+              Try Again
+            </button>
+          </div>
+        )}
+
 
           
 
