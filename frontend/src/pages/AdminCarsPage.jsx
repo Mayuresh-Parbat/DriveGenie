@@ -246,6 +246,34 @@ function AdminCarsPage() {
               required
             />
           </label>
+          
+          <label>
+            Fuel Type
+            <select
+              name="fuel"
+              value={formData.fuel}
+              onChange={handleChange}
+            >
+              <option value="Petrol">Petrol</option>
+              <option value="Electric">Electric</option>
+              <option value="Luxury">Luxury</option>
+            </select>
+          </label>
+
+          <label>
+            Seating Capacity
+            <select
+              name="seatingCapacity"
+              value={formData.seatingCapacity}
+              onChange={handleChange}
+            >
+              <option value="2">2 Seats</option>
+              <option value="4">4 Seats</option>
+              <option value="5">5 Seats</option>
+              <option value="7">7 Seats</option>
+            </select>
+          </label>
+
 
 
 
