@@ -184,6 +184,37 @@ function AdminCarsPage() {
                 : "New inventory will automatically appear throughout the website."}
             </p>
           </div>
+          
+          {editingCarId && (
+            <button
+              type="button"
+              className="admin-cancel-btn"
+              onClick={resetForm}
+            >
+              Cancel Edit
+            </button>
+          )}
+        </div>
+
+        <form className="admin-car-form" onSubmit={handleSubmit}>
+          <label>
+            Car Name
+            <input
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="e.g. Porsche Taycan Turbo S"
+              required
+            />
+          </label>
+
+          <label>
+            Category
+            <select
+              name="category"
+              value={formData.category}
+              onChange={handleChange}
+            >
 
 
 
