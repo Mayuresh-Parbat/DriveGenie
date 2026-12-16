@@ -380,6 +380,36 @@ function AdminCarsPage() {
                     {car.price} · ⭐ {car.rating}
                   </span>
                 </div>
+                
+                <div className="admin-car-actions">
+                  <button
+                    type="button"
+                    className="admin-edit-btn"
+                    onClick={() => startEdit(car)}
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    className="admin-delete-btn"
+                    onClick={() => handleDelete(car)}
+                    disabled={deletingCarId === car.id}
+                  >
+                    {deletingCarId === car.id ? "Deleting..." : "Delete"}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
+
+export default AdminCarsPage;
+                
 
 
 
