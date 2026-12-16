@@ -2301,3 +2301,40 @@ select {
     flex: 1;
   }
 }
+
+/* ========================= ACCOUNT EXPERIENCE ========================= */
+
+.account-menu {
+  position: relative;
+  z-index: 100;
+}
+
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--border-color, #2a3851);
+  border-radius: 14px;
+  padding: 0.72rem 0.95rem;
+  background: var(--card-bg, #121c2d);
+  color: var(--text-color, #f7f9ff);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.account-trigger:hover {
+  border-color: #91f0d5;
+  transform: translateY(-2px);
+}
+
+.account-avatar {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8fe8d2, #71bfef);
+  color: #07111f;
+}
