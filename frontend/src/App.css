@@ -2338,3 +2338,49 @@ select {
   background: linear-gradient(135deg, #8fe8d2, #71bfef);
   color: #07111f;
 }
+
+.account-arrow {
+  font-size: 0.68rem;
+  color: #91f0d5;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  right: 0;
+  width: 255px;
+  overflow: hidden;
+  border: 1px solid #31415d;
+  border-radius: 18px;
+  background: #111b2c;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
+}
+
+.account-dropdown-header {
+  padding: 1.15rem;
+  border-bottom: 1px solid #2a3851;
+  background: linear-gradient(135deg, rgba(143, 232, 210, 0.16), rgba(113, 191, 239, 0.1));
+}
+
+.account-dropdown-header p {
+  margin: 0 0 0.3rem;
+  color: #9af0d8;
+  font-weight: 800;
+}
+
+.account-dropdown-header span {
+  color: #aab8ce;
+  font-size: 0.82rem;
+}
+
+.account-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  color: #eef4ff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
