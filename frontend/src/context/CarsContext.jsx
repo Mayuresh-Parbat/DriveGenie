@@ -1,65 +1,63 @@
-const Car = require("../models/Car");
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+import { getCars } from "../services/carService";
 
-function getSortOption(sort) {
-  const sortOptions = {
-    priceLowToHigh: { priceInCrores: 1 },
-    priceHighToLow: { priceInCrores: -1 },
-    rating: { rating: -1 },
-    recommended: { isFeatured: -1, rating: -1 },
-  };
+const CarsContext = createContext(undefined);
 
-  return sortOptions[sort] || sortOptions.recommended;
+function CarsProvider({ children }) {
+  const [cars, setCars] = useState([]);
+  const [loadingCars, setLoadingCars] = useState(true);
+  const [carsError, setCarsError] = useState("");
+
+  const refreshCars = useCallback(async () => {
+    try {
+      setLoadingCars(true);
+      setCarsError("");
+
+      const databaseCars = await getCars();
+
+      setCars(databaseCars);
+    } catch (error) {
+      setCars([]);
+      setCarsError(
+        "DriveGenie could not connect to the car database. Please make sure the backend server is running."
+      );
+    } finally {
+      setLoadingCars(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshCars();
+  }, [refreshCars]);
+
+  return (
+    <CarsContext.Provider
+      value={{
+        cars,
+        loadingCars,
+        carsError,
+        refreshCars,
+      }}
+    >
+      {children}
+    </CarsContext.Provider>
+  );
 }
 
-async function getCars(req, res, next) {
-  try {
-    const { category, fuel, seats, minPrice, maxPrice, sort } = req.query;
+function useCars() {
+  const context = useContext(CarsContext);
 
-    const filters = {};
-
-    if (category) {
-      filters.category = category;
-    }
-
-    if (fuel) {
-      filters.fuel = fuel;
-    }
-
-    if (seats) {
-      filters.seatingCapacity = Number(seats);
-    }
-
-    if (minPrice || maxPrice) {
-      filters.priceInCrores = {};
-
-      if (minPrice) {
-        filters.priceInCrores.$gte = Number(minPrice);
-      }
-
-      if (maxPrice) {
-        filters.priceInCrores.$lte = Number(maxPrice);
-      }
-    }
-
-    const cars = await Car.find(filters).sort(getSortOption(sort));
-
-    res.status(200).json({
-      count: cars.length,
-      cars,
-    });
-  } catch (error) {
-    next(error);
+  if (!context) {
+    throw new Error("useCars must be used inside CarsProvider.");
   }
+
+  return context;
 }
 
-async function getCarById(req, res, next) {
-  try {
-    const car = await Car.findOne({
-      legacyId: Number(req.params.id),
-    });
-
-    if (!car) {
-      return res.status(404).json({
-        message: "Car not found.",
-      });
-    }
+export { CarsProvider, useCars };
