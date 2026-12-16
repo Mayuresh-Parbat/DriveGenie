@@ -2384,3 +2384,32 @@ select {
   transition: 0.2s ease;
 }
 
+.account-dropdown a:hover {
+  background: #1c2a40;
+  color: #9af0d8;
+}
+
+.auth-page,
+.wishlist-page {
+  min-height: calc(100vh - 100px);
+  padding: 3rem 1.25rem 5rem;
+  background:
+    radial-gradient(circle at top left, rgba(96, 177, 235, 0.13), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(143, 232, 210, 0.1), transparent 30%);
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(390px, 0.95fr);
+  gap: 3rem;
+  width: min(1120px, 100%);
+  min-height: 630px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #2d3b56;
+  border-radius: 28px;
+  background: #0d1626;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+}
+
+
