@@ -2452,5 +2452,43 @@ select {
   line-height: 1.75;
 }
 
+.auth-benefits,
+.auth-stats {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.auth-benefits div,
+.auth-stats div {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: #e9f1ff;
+}
+
+.auth-benefits span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(145, 237, 213, 0.14);
+  color: #9af0d8;
+  font-size: 1.25rem;
+}
+
+.auth-benefits p,
+.auth-stats span {
+  margin: 0;
+  color: #c1cee1;
+}
+
+.auth-stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+
+
 
 
