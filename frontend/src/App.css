@@ -2412,4 +2412,23 @@ select {
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
 }
 
+.auth-showcase {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
+  background:
+    linear-gradient(135deg, rgba(9, 21, 38, 0.72), rgba(16, 33, 54, 0.82)),
+    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85")
+      center/cover;
+}
+
+.auth-eyebrow {
+  margin: 0 0 0.85rem;
+  color: #92efd7;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
 
