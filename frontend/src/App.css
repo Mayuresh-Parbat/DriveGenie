@@ -2488,6 +2488,29 @@ select {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.auth-stats div {
+  display: block;
+  padding: 1rem;
+  border: 1px solid rgba(145, 237, 213, 0.2);
+  border-radius: 14px;
+  background: rgba(8, 17, 31, 0.38);
+}
+
+.auth-stats strong,
+.auth-stats span {
+  display: block;
+}
+
+.auth-stats strong {
+  color: #91edd5;
+  font-size: 1.05rem;
+}
+
+.auth-stats span {
+  margin-top: 0.28rem;
+  font-size: 0.82rem;
+}
+
 
 
 
