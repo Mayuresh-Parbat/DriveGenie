@@ -2567,6 +2567,25 @@ select {
   font-size: 0.88rem;
 }
 
+.auth-submit-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.98rem 1.2rem;
+  background: linear-gradient(100deg, #92ead4, #74c5ef);
+  color: #07111f;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.auth-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(100, 195, 220, 0.2);
+}
+
 
 
 
