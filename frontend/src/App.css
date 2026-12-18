@@ -2739,5 +2739,56 @@ select {
   margin-top: 1.2rem;
 }
 
+.wishlist-card-actions button {
+  border: 1px solid #84e7d0;
+  border-radius: 10px;
+  padding: 0.7rem;
+  background: transparent;
+  color: #9af0d8;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wishlist-card-actions .remove-wishlist-btn {
+  border-color: #734c59;
+  color: #ffabb7;
+}
+
+@media (max-width: 900px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-showcase {
+    min-height: 360px;
+    padding: 2.5rem;
+  }
+
+  .auth-card {
+    padding: 2.5rem;
+  }
+
+  .wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-page,
+  .wishlist-page {
+    padding: 1.3rem 0.8rem 3rem;
+  }
+
+  .auth-showcase,
+  .auth-card {
+    padding: 1.5rem;
+  }
+
+  .auth-stats,
+  .wishlist-grid {
+    grid-template-columns: 1fr;
+  }
+
 
 
