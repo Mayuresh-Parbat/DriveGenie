@@ -2789,6 +2789,44 @@ select {
   .wishlist-grid {
     grid-template-columns: 1fr;
   }
+   
+  .wishlist-hero {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .account-trigger span:not(.account-avatar):not(.account-arrow) {
+    display: none;
+  }
+
+  .account-trigger {
+    padding: 0.55rem;
+  }
+}
+
+/* ===================== POLISHED WISHLIST + FLYING HEART ===================== */
+
+.wishlist-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-width: 68px;
+  border: 1px solid var(--border-color, #30405a);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  background: var(--card-bg, #121d2e);
+  color: var(--text-color, #f8fbff);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.wishlist-nav-button:hover {
+  border-color: #91edd5;
+  transform: translateY(-2px);
+}
 
 
 
