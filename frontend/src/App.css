@@ -2607,6 +2607,30 @@ select {
   font: inherit;
   cursor: pointer;
 }
+\
+.auth-back-link:hover {
+  color: #97efd8;
+}
+
+.wishlist-page {
+  width: min(1180px, 100%);
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.wishlist-hero {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem 0 3rem;
+}
+
+.wishlist-hero > div > p:last-child {
+  max-width: 560px;
+  color: #b5c3d8;
+  font-size: 1.05rem;
+}
 
 
 
