@@ -2632,6 +2632,28 @@ select {
   font-size: 1.05rem;
 }
 
+.wishlist-count-card {
+  min-width: 150px;
+  padding: 1.25rem;
+  border: 1px solid #31415c;
+  border-radius: 18px;
+  background: #121e31;
+  text-align: center;
+}
+
+.wishlist-count-card span {
+  display: block;
+  color: #aebbd0;
+  font-size: 0.85rem;
+}
+
+.wishlist-count-card strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: #92efd7;
+  font-size: 2rem;
+}
+
 
 
 
