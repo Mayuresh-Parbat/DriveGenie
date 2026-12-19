@@ -2898,6 +2898,40 @@ select {
   max-width: 680px;
 }
 
+.wishlist-banner h1 {
+  max-width: 680px;
+  margin: 0;
+  color: #f7f9ff;
+  font-size: clamp(3rem, 5vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+
+.wishlist-banner h1 span {
+  color: #95efd7;
+}
+
+.wishlist-banner-content > p:not(.auth-eyebrow) {
+  max-width: 570px;
+  margin: 1.35rem 0 1.8rem;
+  color: #b9c7da;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.wishlist-explore-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 0.9rem 1.15rem;
+  background: linear-gradient(100deg, #94e9d4, #77c6ed);
+  color: #071220;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
 
 
 
