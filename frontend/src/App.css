@@ -2862,6 +2862,42 @@ select {
       )
       scale(1.35);
   }
+   
+  100% {
+    opacity: 0.15;
+    transform: translate(
+        calc(var(--fly-x) - 50%),
+        calc(var(--fly-y) - 50%)
+      )
+      scale(0.25);
+  }
+}
+
+.wishlist-page {
+  width: 100%;
+  min-height: calc(100vh - 90px);
+  box-sizing: border-box;
+  padding: 0 0 5rem;
+  background: #091321;
+}
+
+.wishlist-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: 370px;
+  padding: 4rem max(5vw, 2rem);
+  background:
+    linear-gradient(90deg, rgba(8, 18, 33, 0.98) 15%, rgba(8, 18, 33, 0.72) 58%, rgba(8, 18, 33, 0.85)),
+    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2200&q=85")
+      center/cover;
+}
+
+.wishlist-banner-content {
+  max-width: 680px;
+}
+
 
 
 
