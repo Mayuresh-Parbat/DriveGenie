@@ -2931,6 +2931,38 @@ select {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.wishlist-explore-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(102, 205, 219, 0.22);
+}
+
+.wishlist-summary-card {
+  display: grid;
+  justify-items: center;
+  min-width: 180px;
+  padding: 1.6rem 1.2rem;
+  border: 1px solid rgba(144, 237, 214, 0.35);
+  border-radius: 22px;
+  background: rgba(16, 30, 49, 0.78);
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.summary-heart {
+  color: #ff7586;
+  font-size: 1.4rem;
+}
+
+.wishlist-summary-card p {
+  margin: 0.7rem 0 0.15rem;
+  color: #b6c5d9;
+}
+
+.wishlist-summary-card strong {
+  color: #98efd9;
+  font-size: 2.5rem;
+}
+
 
 
 
