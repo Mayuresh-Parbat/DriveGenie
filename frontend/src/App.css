@@ -2963,6 +2963,43 @@ select {
   font-size: 2.5rem;
 }
 
+.wishlist-summary-card small {
+  margin-top: 0.3rem;
+  color: #8090a8;
+}
+
+.wishlist-content {
+  width: min(1200px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding-top: 3.25rem;
+}
+
+.wishlist-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.wishlist-section-heading h2 {
+  margin: 0;
+  color: #f6f8ff;
+  font-size: 1.8rem;
+}
+
+.wishlist-clear-btn {
+  border: 1px solid #744553;
+  border-radius: 10px;
+  padding: 0.7rem 0.95rem;
+  background: transparent;
+  color: #ffafba;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+
 
 
 
