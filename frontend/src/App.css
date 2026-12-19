@@ -3066,6 +3066,39 @@ select {
   cursor: pointer;
 }
 
+.wishlist-premium-card-content {
+  padding: 1.3rem;
+}
+
+.wishlist-premium-card-content h3 {
+  margin: 0;
+  color: #f7f9ff;
+  font-size: 1.3rem;
+}
+
+.wishlist-price {
+  margin: 0.55rem 0 0;
+  color: #95efd8;
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+
+.wishlist-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.15rem 0;
+}
+
+.wishlist-specs span {
+  border: 1px solid #32415a;
+  border-radius: 999px;
+  padding: 0.36rem 0.6rem;
+  color: #afbed3;
+  font-size: 0.76rem;
+}
+
+
 
 
 
