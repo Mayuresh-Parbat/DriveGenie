@@ -2828,5 +2828,40 @@ select {
   transform: translateY(-2px);
 }
 
+.wishlist-nav-heart {
+  color: #ff6e82;
+  font-size: 1.15rem;
+}
+
+.favorite-flyer {
+  position: fixed;
+  z-index: 9999;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  pointer-events: none;
+  color: #ff4d68;
+  font-size: 2rem;
+  line-height: 1;
+  filter: drop-shadow(0 6px 10px rgba(255, 63, 93, 0.35));
+  animation: fly-heart-to-wishlist 0.82s cubic-bezier(0.18, 0.72, 0.23, 1) forwards;
+}
+
+@keyframes fly-heart-to-wishlist {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translate(
+        calc(var(--fly-x) * 0.45 - 50%),
+        calc(var(--fly-y) * 0.15 - 120px)
+      )
+      scale(1.35);
+  }
+
 
 
