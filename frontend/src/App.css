@@ -3166,6 +3166,36 @@ select {
   color: #12213a;
 }
 
+.app.light .wishlist-banner-content > p:not(.auth-eyebrow),
+.app.light .wishlist-summary-card p,
+.app.light .auth-showcase > p,
+.app.light .auth-card-heading > p:last-child {
+  color: #53627a;
+}
+
+.app.light .wishlist-summary-card,
+.app.light .wishlist-premium-card,
+.app.light .wishlist-empty-state,
+.app.light .auth-card {
+  border-color: #d7e1ef;
+  background: #ffffff;
+}
+
+.app.light .wishlist-premium-card-content h3,
+.app.light .wishlist-empty-state h2 {
+  color: #18263d;
+}
+
+.app.light .wishlist-specs span {
+  border-color: #d5e1ee;
+  color: #5d6d84;
+}
+
+.app.light .wishlist-details-btn {
+  border-color: #57bda6;
+  color: #176c5d;
+}
+
 
 
 
