@@ -3146,6 +3146,26 @@ select {
   line-height: 1.65;
 }
 
+/* Full light theme: fixes unreadable white content */
+.app.light .wishlist-page,
+.app.light .auth-page {
+  background: #f3f7fc;
+}
+
+.app.light .wishlist-banner {
+  background:
+    linear-gradient(90deg, rgba(244, 249, 255, 0.96) 12%, rgba(244, 249, 255, 0.79) 55%, rgba(244, 249, 255, 0.88)),
+    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2200&q=85")
+      center/cover;
+}
+
+.app.light .wishlist-banner h1,
+.app.light .wishlist-section-heading h2,
+.app.light .auth-showcase h1,
+.app.light .auth-card-heading h2 {
+  color: #12213a;
+}
+
 
 
 
