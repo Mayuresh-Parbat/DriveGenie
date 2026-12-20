@@ -3123,6 +3123,29 @@ select {
   text-align: center;
 }
 
+.wishlist-empty-icon {
+  display: grid;
+  width: 74px;
+  height: 74px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(146, 239, 215, 0.1);
+  color: #9af0d8;
+  font-size: 2.3rem;
+}
+
+.wishlist-empty-state h2 {
+  margin: 1.3rem 0 0.65rem;
+  color: #f7f9ff;
+}
+
+.wishlist-empty-state p {
+  max-width: 440px;
+  margin: 0 0 1.5rem;
+  color: #afbed2;
+  line-height: 1.65;
+}
+
 
 
 
