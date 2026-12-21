@@ -155,6 +155,23 @@ const toggleFavorite = (car, event) => {
             />
           }
         />
+        
+
+        <Route
+          path="/cars/:carId"
+          element={
+            <CarDetails
+              favorites={freshFavorites}
+              compareCars={freshCompareCars}
+              onToggleFavorite={toggleFavorite}
+              onCompare={handleCompare}
+              onOpenCar={handleViewDetails}
+            />
+          }
+        />
+        <Route path="/signup" element={<SignUpPage />} />
+
+<Route path="/signin" element={<SignInPage />} />
 
 
 
