@@ -112,5 +112,35 @@ const toggleFavorite = (car, event) => {
 
     setCompareCars([...compareCars, car]);
   };
+  
+  return (
+    <div className={`app ${theme}`}>
+      {favoriteFlyer && (
+  <FavoriteFlyer
+    flyer={favoriteFlyer}
+    onComplete={() => setFavoriteFlyer(null)}
+  />
+)}
+      <Navbar
+        theme={theme}
+        favoritesCount={freshFavorites.length}
+        onToggleTheme={toggleTheme}
+      />
+
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Home
+              favorites={freshFavorites}
+              compareCars={freshCompareCars}
+              recentCars={freshRecentCars}
+              onToggleFavorite={toggleFavorite}
+              onCompare={handleCompare}
+              onViewDetails={handleViewDetails}
+              onClearFavorites={() => setFavorites([])}
+            />
+          }
+        />
 
 
