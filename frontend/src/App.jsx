@@ -142,5 +142,19 @@ const toggleFavorite = (car, event) => {
             />
           }
         />
+        
+        <Route
+          path="/cars/category/:categoryName"
+          element={
+            <CategoryPage
+              favorites={freshFavorites}
+              compareCars={freshCompareCars}
+              onToggleFavorite={toggleFavorite}
+              onCompare={handleCompare}
+              onViewDetails={handleViewDetails}
+            />
+          }
+        />
+
 
 
