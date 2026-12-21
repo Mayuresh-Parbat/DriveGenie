@@ -183,6 +183,18 @@ const toggleFavorite = (car, event) => {
     />
   }
 />
+        
+        <Route path="/admin/cars" element={<AdminCarsPage />} />
+        
+      </Routes>
+
+      <BackToTop show={showTop} />
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
 
 
 
