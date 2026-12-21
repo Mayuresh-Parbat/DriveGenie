@@ -71,3 +71,23 @@ const { cars, loadingCars, carsError } = useCars();
       currentTheme === "dark" ? "light" : "dark"
     );
   };
+  
+const toggleFavorite = (car, event) => {
+  const isAlreadyFavorite = favorites.some((item) => item.id === car.id);
+
+  if (!isAlreadyFavorite && event?.currentTarget) {
+    const sourceBox = event.currentTarget.getBoundingClientRect();
+    const targetBox = document
+      .getElementById("wishlist-nav-button")
+      ?.getBoundingClientRect();
+
+    if (targetBox) {
+      setFavoriteFlyer({
+        startX: sourceBox.left + sourceBox.width / 2,
+        startY: sourceBox.top + sourceBox.height / 2,
+        endX: targetBox.left + targetBox.width / 2,
+        endY: targetBox.top + targetBox.height / 2,
+      });
+    }
+  }
+
