@@ -28,7 +28,7 @@ function CategoryExplorer() {
     const carsInCategory = cars.filter(
       (car) => car.category === category.title
     );
-    
+
     return {
       ...category,
       count: carsInCategory.length,
@@ -64,7 +64,7 @@ function CategoryExplorer() {
           </button>
         </div>
       )}
-      
+
       {!loadingCars && !carsError && (
         <div className="category-explorer-grid">
           {categories.map((category) => (
@@ -85,7 +85,7 @@ function CategoryExplorer() {
                   No cars available
                 </div>
               )}
-              
+
               <div className="category-explorer-overlay">
                 <p>{category.count} cars available</p>
                 <h3>{category.title}</h3>
