@@ -75,7 +75,8 @@ function Calculator() {
 
           <div className="input-group">
             <label>Loan Term</label>
-               <select
+
+            <select
               value={months}
               onChange={(event) => setMonths(event.target.value)}
             >
@@ -102,7 +103,8 @@ function Calculator() {
             />
           </div>
         </div>
-         <button className="calc-btn" onClick={calculateEMI}>
+
+        <button className="calc-btn" onClick={calculateEMI}>
           Calculate
         </button>
 
@@ -135,9 +137,3 @@ function Calculator() {
 }
 
 export default Calculator;
-
-
-         
-
-
-       
