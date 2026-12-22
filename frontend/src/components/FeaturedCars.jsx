@@ -63,18 +63,6 @@ function FeaturedCars({
     setSortBy("default");
   };
 
-  const copyDetails = (car) => {
-    navigator.clipboard.writeText(
-      `Car: ${car.name}
-Category: ${car.category}
-Price: ${car.price}
-Fuel: ${car.fuel}
-Seats: ${car.seats}`
-    );
-
-    alert("Car details copied!");
-  };
-
   return (
     <section className="featured">
       <div className="section-header">
@@ -138,7 +126,7 @@ Seats: ${car.seats}`
             <option value="low-to-high">Price: Low to High</option>
             <option value="high-to-low">Price: High to Low</option>
           </select>
-          
+
           <button
             type="button"
             className="reset-filter-btn"
@@ -181,7 +169,7 @@ Seats: ${car.seats}`
         <div className="empty-state">
           <h3>No matching cars found</h3>
           <p>Try changing your search or resetting the filters.</p>
-          
+
           <button
             type="button"
             className="reset-filter-btn"
@@ -212,13 +200,13 @@ Seats: ${car.seats}`
 
                   <button
                     className="wishlist-btn"
-                    onClick={() => onToggleFavorite(car)}
+                   onClick={(event) => onToggleFavorite(car, event)}
                     aria-label={`Toggle ${car.name} wishlist`}
                   >
                     {isFavorite ? "❤️" : "🤍"}
                   </button>
                 </div>
-                
+
                 <div className="car-info">
                   <p className="car-category">{car.category}</p>
 
@@ -245,13 +233,6 @@ Seats: ${car.seats}`
                   </button>
 
                   <button
-                    className="share-btn"
-                    onClick={() => copyDetails(car)}
-                  >
-                    📋 Copy Details
-                  </button>
-
-                  <button
                     className="compare-btn"
                     onClick={() => onCompare(car)}
                   >
@@ -268,4 +249,3 @@ Seats: ${car.seats}`
 }
 
 export default FeaturedCars;
-
