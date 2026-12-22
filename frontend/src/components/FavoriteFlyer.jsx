@@ -10,7 +10,7 @@ function FavoriteFlyer({ flyer, onComplete }) {
   if (!flyer) {
     return null;
   }
-  
+
   return (
     <span
       className="favorite-flyer"
