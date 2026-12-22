@@ -102,7 +102,7 @@ function CarDetails({
               {isFavorite ? "❤️" : "🤍"}
             </button>
           </div>
-          
+
           <h2 className="details-price">{car.price}</h2>
 
           <p className="details-description">
@@ -140,7 +140,7 @@ function CarDetails({
             <button className="view-btn" onClick={goToCalculator}>
               Calculate EMI
             </button>
-            
+
             <button className="share-btn" onClick={() => onCompare(car)}>
               {isCompared ? "✓ Selected for Compare" : "⚖ Compare Car"}
             </button>
@@ -180,5 +180,3 @@ function CarDetails({
 }
 
 export default CarDetails;
-
-          
