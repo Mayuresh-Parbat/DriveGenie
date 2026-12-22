@@ -125,7 +125,6 @@ function CarFitAssistant({ car }) {
         )}
       </div>
 
-
       <div className="fit-form">
         <label>
           How will you use this car?
