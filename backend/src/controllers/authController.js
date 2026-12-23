@@ -138,4 +138,52 @@ const verifyEmailOtp = async (req, res) => {
     user.emailOtpExpires = undefined;
 
     await user.save();
+    
+    return res.status(200).json({
+      message: "Email verified successfully.",
+      token: createToken(user._id),
+      user: getSafeUser(user),
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message || "Unable to verify email.",
+    });
+  }
+};
+
+const loginUser = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "Email and password are required.",
+      });
+    }
+
+    const user = await User.findOne({
+      email: email.trim().toLowerCase(),
+    }).select("+password");
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Incorrect email or password.",
+      });
+    }
+
+    const isPasswordCorrect = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordCorrect) {
+      return res.status(401).json({
+        message: "Incorrect email or password.",
+      });
+    }
+
+    if (!user.isEmailVerified) {
+      return res.status(403).json({
+        message: "Verify your email before signing in.",
+        needsVerification: true,
+        email: user.email,
+      });
+    }
 
