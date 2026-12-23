@@ -102,3 +102,40 @@ const registerUser = async (req, res) => {
   }
 };
 
+const verifyEmailOtp = async (req, res) => {
+  try {
+    const { email, otp } = req.body;
+
+    if (!email || !otp) {
+      return res.status(400).json({
+        message: "Email and verification code are required.",
+      });
+    }
+
+    const user = await User.findOne({
+      email: email.trim().toLowerCase(),
+    }).select("+emailOtpHash +emailOtpExpires");
+
+    if (!user) {
+      return res.status(404).json({
+        message: "No account was found with this email.",
+      });
+    }
+
+    const isOtpValid =
+      user.emailOtpHash === hashOtp(otp) &&
+      user.emailOtpExpires &&
+      user.emailOtpExpires.getTime() > Date.now();
+
+    if (!isOtpValid) {
+      return res.status(400).json({
+        message: "Verification code is invalid or has expired.",
+      });
+    }
+
+    user.isEmailVerified = true;
+    user.emailOtpHash = undefined;
+    user.emailOtpExpires = undefined;
+
+    await user.save();
+
