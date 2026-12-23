@@ -186,4 +186,29 @@ const loginUser = async (req, res) => {
         email: user.email,
       });
     }
+    
+    return res.status(200).json({
+      message: "Signed in successfully.",
+      token: createToken(user._id),
+      user: getSafeUser(user),
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message || "Unable to sign in.",
+    });
+  }
+};
+
+const getCurrentUser = async (req, res) => {
+  return res.status(200).json({
+    user: getSafeUser(req.user),
+  });
+};
+
+module.exports = {
+  registerUser,
+  verifyEmailOtp,
+  loginUser,
+  getCurrentUser,
+};
 
