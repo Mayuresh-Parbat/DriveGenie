@@ -62,3 +62,43 @@ const registerUser = async (req, res) => {
         message: "An account already exists with this email. Please sign in.",
       });
     }
+    
+    const hashedPassword = await bcrypt.hash(password, 12);
+    const otp = createOtp();
+
+    if (user) {
+      user.name = name.trim();
+      user.password = hashedPassword;
+      user.role = isConfiguredAdminEmail(normalizedEmail) ? "admin" : "user";
+      user.emailOtpHash = hashOtp(otp);
+      user.emailOtpExpires = new Date(Date.now() + 10 * 60 * 1000);
+
+      await user.save();
+    } else {
+      user = await User.create({
+        name: name.trim(),
+        email: normalizedEmail,
+        password: hashedPassword,
+        role: isConfiguredAdminEmail(normalizedEmail) ? "admin" : "user",
+        emailOtpHash: hashOtp(otp),
+        emailOtpExpires: new Date(Date.now() + 10 * 60 * 1000),
+      });
+    }
+
+    await sendOtpEmail({
+      recipientEmail: user.email,
+      recipientName: user.name,
+      otp,
+    });
+
+    return res.status(201).json({
+      message: "Verification code sent to your email address.",
+      email: user.email,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message || "Unable to create your account.",
+    });
+  }
+};
+
