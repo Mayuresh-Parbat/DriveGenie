@@ -6,3 +6,12 @@ const sendOtpEmail = async ({ recipientEmail, recipientName, otp }) => {
       "Email service is not configured. Add EMAIL_USER and EMAIL_APP_PASSWORD to backend/.env."
     );
   }
+  
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_APP_PASSWORD,
+    },
+  });
+
