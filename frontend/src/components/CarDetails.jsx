@@ -6,6 +6,7 @@ import {
   FaHorseHead,
 } from "react-icons/fa";
 import { useCars } from "../context/CarsContext";
+import { featuredCars } from "../data/cars";
 import CarFitAssistant from "./CarFitAssistant";
 
 function CarDetails({
