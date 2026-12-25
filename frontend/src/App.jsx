@@ -71,7 +71,7 @@ const { cars, loadingCars, carsError } = useCars();
       currentTheme === "dark" ? "light" : "dark"
     );
   };
-  
+
 const toggleFavorite = (car, event) => {
   const isAlreadyFavorite = favorites.some((item) => item.id === car.id);
 
@@ -90,7 +90,32 @@ const toggleFavorite = (car, event) => {
       });
     }
   }
-  
+
+  setFavorites((currentFavorites) => {
+    const alreadySaved = currentFavorites.some((item) => item.id === car.id);
+
+    if (alreadySaved) {
+      return currentFavorites.filter((item) => item.id !== car.id);
+    }
+
+    return [...currentFavorites, car];
+  });
+};
+
+  const addToRecent = (car) => {
+    const exists = recentCars.some((item) => item.id === car.id);
+
+        if (exists) {
+          setRecentCars([
+            car,
+            ...recentCars.filter((item) => item.id !== car.id),
+          ]);
+          return;
+        }
+
+        setRecentCars([car, ...recentCars].slice(0, 6));
+      };
+
       const handleViewDetails = (car) => {
         addToRecent(car);
         navigate(`/cars/${car.id}`);
@@ -112,7 +137,7 @@ const toggleFavorite = (car, event) => {
 
     setCompareCars([...compareCars, car]);
   };
-  
+
   return (
     <div className={`app ${theme}`}>
       {favoriteFlyer && (
@@ -142,7 +167,7 @@ const toggleFavorite = (car, event) => {
             />
           }
         />
-        
+
         <Route
           path="/cars/category/:categoryName"
           element={
@@ -155,7 +180,7 @@ const toggleFavorite = (car, event) => {
             />
           }
         />
-        
+
 
         <Route
           path="/cars/:carId"
@@ -172,7 +197,7 @@ const toggleFavorite = (car, event) => {
         <Route path="/signup" element={<SignUpPage />} />
 
 <Route path="/signin" element={<SignInPage />} />
-        
+
 <Route
   path="/wishlist"
   element={
@@ -183,19 +208,4 @@ const toggleFavorite = (car, event) => {
     />
   }
 />
-        
-        <Route path="/admin/cars" element={<AdminCarsPage />} />
-        
-      </Routes>
-
-      <BackToTop show={showTop} />
-      <Footer />
-    </div>
-  );
-}
-
-export default App;
-
-
-
-
+ 
